@@ -1,0 +1,6 @@
+data
+models
+.env
+.gitignore
+.venv
+README.md

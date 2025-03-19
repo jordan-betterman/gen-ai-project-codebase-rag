@@ -2,19 +2,19 @@
 name = "code_writer_flow"
 version = "0.1.0"
 description = "code_writer_flow using crewAI"
-authors = [{ name = "Your Name", email = "you@example.com" }]
+authors = [{ name = "Jordan Betterman", email = "jordan.betterman@u.northwestern.edu" }]
 requires-python = ">=3.10,<3.13"
 dependencies = [
     "crewai[tools]>=0.105.0,<1.0.0",
+    "fastembed>=0.6.0",
+    "ipykernel>=6.29.5",
+    "langchain-community>=0.3.19",
+    "langchain-huggingface>=0.1.2",
+    "langchain-pinecone>=0.2.0",
+    "peft>=0.14.0",
+    "pinecone<6.0.0",
+    "streamlit>=1.43.2",
 ]
-
-[project.scripts]
-kickoff = "code_writer_flow.main:kickoff"
-plot = "code_writer_flow.main:plot"
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
 
 [tool.crewai]
 type = "flow"

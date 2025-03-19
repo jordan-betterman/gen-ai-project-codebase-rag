@@ -1,0 +1,15 @@
+research_code:
+  description: >
+    Using only the CodingRetriever tool, find code similar to the docstring: {docstring}
+  expected_output: >
+    Python code that was found using the CodingRetriever tool. 
+    Rewrite the retrieved code, so it contains only python code.
+  agent: code_researcher
+
+write_code:
+  description: >
+    Using only the code found by the code researcher, write a python function to solve the following prompt: {docstring}
+  expected_output: >
+    Python code using what the code researcher found. 
+    Provide reasoning and explanations of the code you wrote
+  agent: code_writer
