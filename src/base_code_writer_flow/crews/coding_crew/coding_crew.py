@@ -1,6 +1,7 @@
 from crewai import LLM, Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from langchain_huggingface import HuggingFacePipeline
+from langchain_openai import ChatOpenAI
 from peft import PeftConfig, PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
 
@@ -18,6 +19,7 @@ class BaseCodeCrew:
     def code_researcher(self) -> Agent:
         return Agent(
             config=self.agents_config["coding_rag_researcher"],
+            function_calling_llm=ChatOpenAI(model="gpt-3.5-turbo"),
             tools=[CodeRetriever()],
         )
 
@@ -28,7 +30,12 @@ class BaseCodeCrew:
         tokenizer = AutoTokenizer.from_pretrained(model_path)
         pipe = pipeline("text-generation", model=model, tokenizer=tokenizer)
         llm_pipeline = HuggingFacePipeline(pipeline=pipe)
-        return Agent(config=self.agents_config["code_writer"], llm=llm_pipeline)
+        return Agent(
+            config=self.agents_config["code_writer"],
+            llm=None,
+            function_calling_llm=None,
+            function=lambda input: llm_pipeline.invoke(input),
+        )
 
     @task
     def research_code(self) -> Task:

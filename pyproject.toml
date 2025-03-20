@@ -13,6 +13,7 @@ dependencies = [
     "langchain-pinecone>=0.2.0",
     "peft>=0.14.0",
     "pinecone<6.0.0",
+    "python-dotenv>=1.0.1",
     "streamlit>=1.43.2",
 ]
 

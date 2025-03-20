@@ -11,6 +11,10 @@ download_data:
 	unzip data.zip
 	mv "python/final/jsonl" "data"
 	rm data.zip python_dedupe_definitions_v2.pkl python_licenses.pkl
+download_base_model:
+	uv run src/preprocess/download_base_model.py
+embed_text:
+	uv run src/preprocess/embed_text.py
 run_streamlit:
 	docker run \
 	--env-file .env \

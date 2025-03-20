@@ -108,9 +108,7 @@ def _initialize_pinecone():
 def main(chunk_size):
     print(chunk_size)
     index = _initialize_pinecone()
-    master = create_text_embedding_df(
-        "data/final/jsonl/train/python_train_0.jsonl.gz", chunk_size
-    )
+    master = create_text_embedding_df("data/train/python_train_0.jsonl.gz", chunk_size)
     print(master.head())
     index.upsert_from_dataframe(master)
     master.to_csv("data/chunked_data.csv", index=False)

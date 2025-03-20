@@ -19,7 +19,6 @@ class CodeRetriever(BaseTool):
     )
 
     def _run(self, query: str) -> str:
-        print(type(query))
         pc = Pinecone(api_key=os.environ.get("PINECONE_API_KEY"))
         vectorstore = PineconeVectorStore(
             pc.Index("code-info"),

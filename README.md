@@ -7,3 +7,27 @@ The goal of this RAG application is to see how a RAG could help with traversing 
 **Sample outputs are providied in [compare_prompts.ipynb](src/compare_prompts.ipynb)**
 
 # Setup
+
+## Download Data & Models
+
+```bash
+make download_data
+make download_lora_model
+make download_base_model
+```
+
+## Embed Text
+
+```bash
+make embed_text
+```
+
+# Run Streamlit UI
+
+```bash
+make run_streamlit
+```
+
+# Response Comparison discussion
+
+The biggest difference between using the RAG and basic LLMs compared to the LORA response is that it writes the whole function instead of just writing the docstring. The other difference is that the LORA code uses the same packages that the codebase uses. This is extremely helpful for the use case as it maintains the same packages that have been previously used by other functions. So, overall the LORA model does well and 

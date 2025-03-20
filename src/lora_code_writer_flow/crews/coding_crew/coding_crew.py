@@ -13,11 +13,6 @@ from lora_code_writer_flow.tools.custom_tool import CodeRetriever
 load_dotenv()
 
 
-def my_step_callback(agent, task, llm_used):
-    """Logs agent and LLM information after each task."""
-    print(f"Agent: {agent.name} used LLM: {llm_used.model}")
-
-
 @CrewBase
 class LoraCodeCrew:
     """Code Crew"""
@@ -49,8 +44,8 @@ class LoraCodeCrew:
         return Agent(
             config=self.agents_config["code_writer"],
             llm=None,
+            function_calling_llm=None,
             function=lambda input: llm_pipeline.invoke(input),
-            # step_callback=my_step_callback
         )
 
     @task
